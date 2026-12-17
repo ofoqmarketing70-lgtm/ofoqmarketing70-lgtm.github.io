@@ -123,17 +123,19 @@ footer .num{direction:ltr;display:inline-block}
 .ctitle{display:flex;align-items:center;gap:10px}
 .ctitle h3{font-size:19px;font-weight:800;color:var(--ink)}
 .cnum{font-size:12px;font-weight:700;color:var(--blue);background:var(--tint);border-radius:50px;padding:3px 10px}
-.cwrap{position:relative;overflow:hidden;padding:6px 0 2px;touch-action:pan-y;cursor:grab}
-.cwrap.grabbing{cursor:grabbing}
-.ctrack{display:flex;gap:18px;width:max-content;will-change:transform}
-html[dir="rtl"] .ctrack{direction:rtl}
+.cwrap{position:relative;overflow:hidden;padding:6px 0 2px;touch-action:pan-y}
+.ctrack{display:flex;width:max-content;will-change:transform;animation:mqL 42s linear infinite}
+html[dir="rtl"] .ctrack{direction:rtl;animation-name:mqR}
+.cgroup{display:flex;gap:18px;padding-inline-end:18px}
+@media(hover:hover) and (pointer:fine){.cwrap:hover .ctrack{animation-play-state:paused}}
+@media(prefers-reduced-motion:reduce){.ctrack{animation:none}.cwrap{overflow-x:auto}}
 .cc{width:170px;height:170px;flex:0 0 auto;background:#fff;border:1px solid #e6ecf6;border-radius:22px;overflow:hidden;box-shadow:0 2px 10px rgba(12,47,105,.05);user-select:none}
 .cc img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--shift,0px)))}}
-@keyframes mqr{from{transform:translateX(0)}to{transform:translateX(var(--shift,0px))}}
+@keyframes mqR{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@keyframes mqL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 
-@media(max-width:640px){.cc{width:122px;height:122px;border-radius:18px}.ctrack{gap:12px}}
+@media(max-width:640px){.cc{width:122px;height:122px;border-radius:18px}.cgroup{gap:12px;padding-inline-end:12px}}
 
 .ag{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center}
 .apill{display:inline-block;background:var(--tint);color:var(--blue);border-radius:50px;padding:8px 18px;font-size:13px;font-weight:700}
@@ -437,13 +439,31 @@ nav li{white-space:nowrap}
 @media(max-width:560px){.bgrid{grid-template-columns:repeat(2,1fr);gap:10px}.btile{min-height:84px}.btile span{font-size:13px}}
 nav{margin-inline:auto}
 .hright{margin-inline:0}
+/* mobile nav */
+.mbtn{display:none;width:40px;height:40px;border:1px solid #dbe4f1;border-radius:12px;background:#fff;color:var(--blue);align-items:center;justify-content:center;flex-direction:column;gap:4px;padding:0;cursor:pointer;flex:0 0 auto}
+.mbtn span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s ease,opacity .2s ease}
+.mbtn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mbtn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mbtn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav{display:none;border-top:1px solid #eef1f7;background:#fff}
+.mnav ul{list-style:none;padding:6px 0 12px}
+.mnav a{display:block;padding:13px 2px;font-size:15px;font-weight:600;color:#3c465c;border-bottom:1px solid #f2f5fa}
+.mnav li:last-child a{border-bottom:0}
+.mnav li.on a{color:var(--blue);font-weight:800}
+footer a.num:hover{text-decoration:underline}
+html[data-theme="dark"] .mbtn{background:#141414;border-color:#2a2a2a;color:#fff}
+html[data-theme="dark"] .mnav{background:#000;border-top-color:#1f1f1f}
+html[data-theme="dark"] .mnav a{color:#c4c4c4;border-bottom-color:#1a1a1a}
+html[data-theme="dark"] .mnav li.on a{color:#fff}
+@media(max-width:800px){.mbtn{display:flex}.mnav.open{display:block}}
+@media(max-width:640px){.hd{padding:10px 14px}.brand{flex:1 1 auto;order:1}.mbtn{order:2}.hright{flex:1 1 100%;order:3}}
 </style></head><body><header><div class="wrap hd">
 <a class="brand" href="index.html"><img src="logo.png" alt="Ofoq"><span><b data-en="Nourhan Farid">نورهان فريد</b><span data-en="Social media &amp;amp; media production">وسائل التواصل الاجتماعي وإنتاج الوسائط</span></span></a>
-<nav><ul><li class="on"><a href="index.html" data-en="Home">الرئيسية</a></li><li><a href="services.html" data-en="Services">خدماتي</a></li><li><a href="about.html" data-en="About">من أنا</a></li><li><a href="brands.html" data-en="Brands">برندات</a></li><li><a href="faq.html" data-en="FAQ">أسئلة شائعة</a></li><li><a href="tips.html" data-en="Tips">نصايح</a></li></ul></nav>
+<nav><ul><li class="on"><a href="index.html" data-en="Home">الرئيسية</a></li><li><a href="services.html" data-en="Services">خدماتي</a></li><li><a href="about.html" data-en="About">من أنا</a></li><li><a href="faq.html" data-en="FAQ">أسئلة شائعة</a></li><li><a href="tips.html" data-en="Tips">نصايح</a></li></ul></nav>
 <div class="hright"><a class="hicon" href="https://www.facebook.com/people/%D8%A3%D9%81%D9%82/100063559526350/" target="_blank" rel="noopener" aria-label="Facebook"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Facebook</title><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="hicon" href="https://www.linkedin.com/in/%D9%86%D9%88%D8%B1%D9%87%D8%A7%D9%86-%D9%81%D8%B1%D9%8A%D8%AF-97b800305/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>LinkedIn</title><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><button class="lang" id="lang" type="button">EN</button>
 <button class="hicon thm" id="thm" type="button" aria-label="Dark mode"><svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.2v2.4M12 19.4v2.4M2.2 12h2.4M19.4 12h2.4M5.1 5.1l1.7 1.7M17.2 17.2l1.7 1.7M18.9 5.1l-1.7 1.7M6.8 17.2l-1.7 1.7"/></svg></button>
 </div>
-</div></header><div class="hero" id="top"><div class="wrap hg">
+<button class="mbtn" id="mbtn" type="button" aria-label="القائمة" aria-controls="mnav" aria-expanded="false"><span></span><span></span><span></span></button></div><div class="mnav" id="mnav"><div class="wrap"><ul><li class="on"><a href="index.html" data-en="Home">الرئيسية</a></li><li><a href="services.html" data-en="Services">خدماتي</a></li><li><a href="about.html" data-en="About">من أنا</a></li><li><a href="faq.html" data-en="FAQ">أسئلة شائعة</a></li><li><a href="tips.html" data-en="Tips">نصايح</a></li></ul></div></div></header><div class="hero" id="top"><div class="wrap hg">
 <div class="htext">
 <div class="pill"><span class="pl"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11l-1 8.5 8.5-11.5H12z"/></svg></span><span data-en="Marketing and content for brands">تسويق إلكتروني وصناعة محتوى</span></div>
 <h1><span data-en="Marketing and content that make">محتوى وتسويق</span> <span class="pkp" data-en="your brand stand out">يخلّي براندك يبان</span></h1>
@@ -460,8 +480,7 @@ nav{margin-inline:auto}
 </div></section><section id="clients" style="padding:64px 0"><div class="wrap">
 <div class="sh"><h2><span data-en="Clients who">عملاء</span> <span class="ac" data-en="trusted me">وثقوا بي</span></h2>
 <p data-en="Real work for real brands across the Egyptian and Gulf markets.">شغل حقيقي لبراندات في السوق المصري والخليجي.</p></div>
-<div class="cwrap drag"><div class="ctrack"><div class="cc"><img src="abd.jpg" alt="مصنع العبد" loading="lazy" draggable="false"></div><div class="cc"><img src="montella.jpg" alt="مونتيلا" loading="lazy" draggable="false"></div><div class="cc"><img src="carmen.jpg" alt="كارمن" loading="lazy" draggable="false"></div><div class="cc"><img src="dalal.jpg" alt="دلال جروب" loading="lazy" draggable="false"></div><div class="cc"><img src="bandaka.jpg" alt="بندقة" loading="lazy" draggable="false"></div><div class="cc"><img src="motaheda_logo.jpg" alt="المتحدة" loading="lazy" draggable="false"></div><div class="cc"><img src="waseem.jpg" alt="الوسيم" loading="lazy" draggable="false"></div><div class="cc"><img src="go.jpg" alt="جو توريدات" loading="lazy" draggable="false"></div><div class="cc"><img src="ntc.jpg" alt="الوطنية للتكنولوجيا" loading="lazy" draggable="false"></div><div class="cc"><img src="seven.jpg" alt="سيفن قواليتي" loading="lazy" draggable="false"></div><div class="cc"><img src="akl.jpg" alt="اكلة بيتي" loading="lazy" draggable="false"></div></div></div>
-</div></section><section style="padding-top:0"><div class="wrap"><div class="cta">
+<div class="cwrap"><div class="ctrack"><div class="cgroup"><div class="cc"><img src="abd.jpg" alt="مصنع العبد" draggable="false"></div><div class="cc"><img src="montella.jpg" alt="مونتيلا" draggable="false"></div><div class="cc"><img src="carmen.jpg" alt="كارمن" draggable="false"></div><div class="cc"><img src="dalal.jpg" alt="دلال جروب" draggable="false"></div><div class="cc"><img src="bandaka.jpg" alt="بندقة" draggable="false"></div><div class="cc"><img src="motaheda_logo.jpg" alt="المتحدة" draggable="false"></div><div class="cc"><img src="waseem.jpg" alt="الوسيم" draggable="false"></div><div class="cc"><img src="go.jpg" alt="جو توريدات" draggable="false"></div><div class="cc"><img src="ntc.jpg" alt="الوطنية للتكنولوجيا" draggable="false"></div><div class="cc"><img src="seven.jpg" alt="سيفن قواليتي" draggable="false"></div><div class="cc"><img src="akl.jpg" alt="اكلة بيتي" draggable="false"></div></div><div class="cgroup" aria-hidden="true"><div class="cc"><img src="abd.jpg" alt="مصنع العبد" loading="lazy" draggable="false"></div><div class="cc"><img src="montella.jpg" alt="مونتيلا" loading="lazy" draggable="false"></div><div class="cc"><img src="carmen.jpg" alt="كارمن" loading="lazy" draggable="false"></div><div class="cc"><img src="dalal.jpg" alt="دلال جروب" loading="lazy" draggable="false"></div><div class="cc"><img src="bandaka.jpg" alt="بندقة" loading="lazy" draggable="false"></div><div class="cc"><img src="motaheda_logo.jpg" alt="المتحدة" loading="lazy" draggable="false"></div><div class="cc"><img src="waseem.jpg" alt="الوسيم" loading="lazy" draggable="false"></div><div class="cc"><img src="go.jpg" alt="جو توريدات" loading="lazy" draggable="false"></div><div class="cc"><img src="ntc.jpg" alt="الوطنية للتكنولوجيا" loading="lazy" draggable="false"></div><div class="cc"><img src="seven.jpg" alt="سيفن قواليتي" loading="lazy" draggable="false"></div><div class="cc"><img src="akl.jpg" alt="اكلة بيتي" loading="lazy" draggable="false"></div></div></div></div></div></section><section style="padding-top:0"><div class="wrap"><div class="cta">
 <h2 data-en="Your brand deserves to be seen">براندك يستاهل يبان</h2><p data-en="Message me on WhatsApp and tell me about your brand.">ابعتلي على واتساب وقوللي عن البراند بتاعك.</p>
 <a href="https://wa.me/201515961448" target="_blank" rel="noopener"><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> <span data-en="Message me">تواصل معايا</span></a>
 </div></div></section><section id="contact" style="padding-top:10px"><div class="wrap">
@@ -482,7 +501,7 @@ nav{margin-inline:auto}
 <div><div class="fbrand"><img src="logo.png" alt="Ofoq"><span><b data-en="Nourhan Farid">نورهان فريد</b><span data-en="Social media &amp;amp; media production">وسائل التواصل الاجتماعي وإنتاج الوسائط</span></span></div>
 <p data-en="I write content, run brand pages and manage paid campaigns for brands.">بكتب المحتوى وأدير الصفحات وأشغّل الحملات المدفوعة للبراندات.</p></div>
 <div><h4 data-en="Links">روابط</h4><ul><li><a href="index.html" data-en="Home">الرئيسية</a></li><li><a href="services.html" data-en="Services">خدماتي</a></li><li><a href="about.html" data-en="About">من أنا</a></li><li><a href="faq.html" data-en="FAQ">أسئلة شائعة</a></li></ul></div>
-<div><h4 data-en="Contact">تواصل</h4><ul><li><a href="https://wa.me/201515961448" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li><li><span class="num">+201515961448</span></li><li><span class="num">ofoqmarketing70@gmail.com</span></li></ul></div>
+<div><h4 data-en="Contact">تواصل</h4><ul><li><a href="https://wa.me/201515961448" target="_blank" rel="noopener" data-en="WhatsApp">واتساب</a></li><li><span class="num">+201515961448</span></li><li><a class="num" href="mailto:ofoqmarketing70@gmail.com">ofoqmarketing70@gmail.com</a></li></ul></div>
 <div><h4 data-en="Location">الموقع</h4><ul><li data-en="Egypt, Gharbia Governorate">مصر، محافظة الغربية</li><li data-en="Available for remote work">متاحة للعمل عن بعد</li></ul></div>
 </div>
 <div class="fbot"><span data-en="© 2026 Nourhan Farid">© ٢٠٢٦ نورهان فريد</span>
@@ -512,19 +531,6 @@ nav{margin-inline:auto}
   window.location.href='https://wa.me/201515961448?text='+encodeURIComponent(t);});
 })();
 
-(function(){
-  var w=document.querySelector('.cwrap.drag'); if(!w) return;
-  var t=w.querySelector('.ctrack'), x=0, down=false, sx=0, x0=0;
-  function lim(){ return Math.max(0, t.scrollWidth - w.clientWidth); }
-  function paint(){ t.style.transform='translateX('+x+'px)'; }
-  function clamp(){ var m=lim(); if(x<0)x=0; if(x>m)x=m; }
-  w.addEventListener('pointerdown',function(e){ down=true; w.classList.add('grabbing'); sx=e.clientX; x0=x; try{w.setPointerCapture(e.pointerId)}catch(err){} });
-  w.addEventListener('pointermove',function(e){ if(!down) return; x=x0-(e.clientX-sx); clamp(); paint(); });
-  function up(){ down=false; w.classList.remove('grabbing'); }
-  w.addEventListener('pointerup',up); w.addEventListener('pointercancel',up); w.addEventListener('pointerleave',up);
-  w.addEventListener('dragstart',function(e){ e.preventDefault(); });
-  window.addEventListener('resize',function(){ clamp(); paint(); });
-})();
 var LB=document.getElementById('lang');
 if(LB) LB.addEventListener('click',function(){ setTimeout(function(){ window.dispatchEvent(new Event('resize')); },40); });
 </script><script>(function(){var m=document.getElementById("tipmodal");if(!m)return;var ps=m.querySelectorAll(".mp");
@@ -533,4 +539,23 @@ function close(){m.classList.remove("on");document.documentElement.style.overflo
 document.querySelectorAll("[data-tip]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();open(b.getAttribute("data-tip"));});});
 m.addEventListener("click",function(e){if(e.target.closest("[data-close]"))close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();</script>
-<script>(function(){var b=document.getElementById("thm");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("theme",d?"light":"dark");}catch(e){}});})();</script></body></html>
+<script>(function(){var b=document.getElementById("thm");if(!b)return;b.addEventListener("click",function(){var d=document.documentElement.getAttribute("data-theme")==="dark";if(d){document.documentElement.removeAttribute("data-theme");}else{document.documentElement.setAttribute("data-theme","dark");}try{localStorage.setItem("theme",d?"light":"dark");}catch(e){}});})();</script><script>
+(function(){
+  var b=document.getElementById('mbtn'), m=document.getElementById('mnav');
+  if(!b||!m) return;
+  function label(){ b.setAttribute('aria-label', document.documentElement.lang==='en'?'Menu':'القائمة'); }
+  function set(o){ b.setAttribute('aria-expanded', o?'true':'false'); m.classList.toggle('open', !!o); }
+  label();
+  b.addEventListener('click', function(e){ e.stopPropagation(); set(b.getAttribute('aria-expanded')!=='true'); });
+  m.addEventListener('click', function(e){ if(e.target.closest('a')) set(false); });
+  document.addEventListener('click', function(e){
+    if(b.getAttribute('aria-expanded')!=='true') return;
+    if(e.target.closest('#mnav')||e.target.closest('#mbtn')) return;
+    set(false);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') set(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth>800) set(false); });
+  var L=document.getElementById('lang');
+  if(L) L.addEventListener('click', function(){ setTimeout(label, 30); });
+})();
+</script></body></html>
